@@ -1,0 +1,321 @@
+{
+    "header": {
+        "protocol_version": "IPTP/1.0",
+        "message_type": "pacs.008",
+        "message_id": "c9e782ea-31fa-42db-bbad-13c54aeaf63c",
+        "session_id": "42db31fa-bbad-c9e7-13c5-f63c4ae82ea2",
+        "timestamp": "2026-04-28T12:00:00Z",
+        "sender": {
+            "bic": "HBUKGB4B",
+            "lei": "21380081EP12LC86CB82",
+            "institution_name": "HSBC UK Bank plc",
+            "branch_code": "400515",
+            "address": {
+                "street": "8 Canada Square",
+                "city": "London",
+                "postal_code": "E14 5HQ",
+                "country": "GB",
+                "country_name": "United Kingdom"
+            },
+            "account": {
+                "number": "81345678901234",
+                "type": "IBAN",
+                "currency": "GBP"
+            }
+        },
+        "receiver": {
+            "bic": "EXTERNAL01",
+            "lei": "549300HZ8J3MLVXQ8F85",
+            "institution_name": "Bank Negara Indonesia",
+            "branch_code": "001",
+            "address": {
+                "street": "Jl. Jenderal Sudirman Kav. 57",
+                "city": "Jakarta Selatan",
+                "postal_code": "12190",
+                "country": "ID",
+                "country_name": "Indonesia"
+            },
+            "account": {
+                "number": "ID1234567890123456789",
+                "type": "IBAN",
+                "currency": "IDR"
+            }
+        },
+        "originator": {
+            "name": "ABC Import Export Ltd",
+            "address": {
+                "street": "Unit 12, Tower Business Centre",
+                "city": "London",
+                "postal_code": "E14 9TP",
+                "country": "GB"
+            },
+            "account": {
+                "number": "GB29HBUK40051581345678",
+                "type": "IBAN",
+                "currency": "GBP"
+            },
+            "identification": {
+                "type": "LEI",
+                "value": "213800ABC123DEF456GH"
+            }
+        },
+        "beneficiary": {
+            "name": "PT Global Trading Indonesia",
+            "address": {
+                "street": "Jl. Sudirman Plaza Kav. 28",
+                "city": "Jakarta",
+                "postal_code": "12190",
+                "country": "ID"
+            },
+            "account": {
+                "number": "ID1234567890123456789012",
+                "type": "IBAN",
+                "currency": "IDR"
+            },
+            "identification": {
+                "type": "TAX_ID",
+                "value": "09.123.456.7-123.000"
+            }
+        },
+        "priority": "HIGH",
+        "delivery_mode": "REALTIME",
+        "ttl": 30,
+        "trace_id": "78901234-5678-9012-3456-789012345678"
+    },
+    "amount": {
+        "instructed": {
+            "value": 12500000.00,
+            "currency": "GBP",
+            "currency_name": "British Pound Sterling"
+        },
+        "settlement": {
+            "value": 242500000000.00,
+            "currency": "IDR",
+            "currency_name": "Indonesian Rupiah",
+            "exchange_rate": 19400.00,
+            "rate_date": "2026-04-28",
+            "rate_source": "WM/Refinitiv"
+        },
+        "fees": {
+            "transaction_fee": 25.00,
+            "fx_spread": 0.015,
+            "correspondent_fees": 15.00,
+            "total_deductions": 40.00,
+            "currency": "GBP"
+        },
+        "charges": "OUR"
+    },
+    "security": {
+        "hash": "8551552be5a5201e666420055de38eeebbd23c56a9e27e32f9b21593fedf7550",
+        "algorithm": "SHA-256",
+        "hmac": "a1b2c3d4e5f6789012345678901234567890abcdef1234567890abcdef123456"
+    },
+    "routing": {
+        "next_hop": "BNINIDJA",
+        "route_path": [
+            "HBUKGB4B",
+            "CHASGB2L",
+            "BNINIDJA"
+        ],
+        "correspondent_banks": [
+            {
+                "sequence": 1,
+                "bic": "CHASGB2L",
+                "name": "JPMorgan Chase Bank N.A. London",
+                "role": "INTERMEDIARY"
+            }
+        ],
+        "failover": true
+    },
+    "transmission_codes": {
+        "access_code": {
+            "code": "ACC-2026-0428-7845123690",
+            "generated_at": "2026-04-28T12:00:00.123Z",
+            "expires_at": "2026-04-28T12:05:00Z",
+            "purpose": "Message gateway authentication"
+        },
+        "final_code": {
+            "code": "FIN-8A7B6C5D4E3F2G1H",
+            "generated_at": "2026-04-28T12:00:01.456Z",
+            "status": "VALIDATED",
+            "purpose": "Final settlement authorization"
+        },
+        "release_code": {
+            "code": "REL-9I8U7Y6T5R4E3W2Q",
+            "generated_at": "2026-04-28T12:00:02.789Z",
+            "released_by": "HSBC_UK_AUTO_SYS",
+            "purpose": "Funds release authorization"
+        },
+        "final_blocking_code": {
+            "code": "BLK-Z1X2C3V4B5N6M7L8",
+            "generated_at": "2026-04-28T12:00:03.012Z",
+            "status": "CLEARED",
+            "purpose": "Blocking hold for final confirmation"
+        },
+        "download_code": {
+            "code": "DL-K9J8H7G6F5D4S3A2",
+            "generated_at": "2026-04-28T12:00:04.345Z",
+            "format": "ISO20022_XML",
+            "purpose": "Secure payload retrieval"
+        },
+        "withdrawal_code": {
+            "code": "WTH-P0O9I8U7Y6T5R4E3",
+            "generated_at": "2026-04-28T12:00:05.678Z",
+            "authorization_level": "TIER_2",
+            "purpose": "Beneficiary funds withdrawal"
+        }
+    },
+    "confirmation_of_delivery": {
+        "message_id": "c9e782ea-31fa-42db-bbad-13c54aeaf63c",
+        "confirmation_id": "COD-20260428-001234567890",
+        "confirmation_type": "DELIVERY_ACKNOWLEDGMENT",
+        "status": "SUCCESSFULLY_DELIVERED",
+        "timestamp_initiated": "2026-04-28T12:00:00Z",
+        "timestamp_delivered": "2026-04-28T12:00:03.456Z",
+        "delivery_method": "REALTIME_GROSS_SETTLEMENT",
+        "settlement_reference": "RTGS-GB-20260428-7890123",
+        "receiving_node": "BNINIDJA",
+        "confirmation_hash": "f8e6d4c2b0a9876543210fedcba9876543210abcdef9876543210abcdef123456",
+        "acknowledgment": {
+            "received": true,
+            "validated": true,
+            "processed": true,
+            "timestamp_acknowledged": "2026-04-28T12:00:03.789Z"
+        },
+        "compliance_flags": {
+            "sanctions_check": "PASSED",
+            "aml_check": "PASSED",
+            "fatca_check": "PASSED",
+            "crs_check": "PASSED"
+        },
+        "receipt_signature": "MEUCIQDU6dUZ8Z7OFrL2jZ9KQmVNlXJ8QrQsWlLRw2yK2vJxQgIgM9v5nKLMwVRjLMF3mcF1A9Q+9wZvC0rD3wIJS+Z1h4="
+    },
+    "ssl_reports": [
+        {
+            "report_id": "SSL-20260428-001",
+            "timestamp": "2026-04-28T12:00:00.100Z",
+            "stage": "HANDSHAKE_INIT",
+            "source_node": "HBUKGB4B",
+            "destination_node": "CHASGB2L",
+            "protocol": "TLSv1.3",
+            "cipher_suite": "TLS_AES_256_GCM_SHA384",
+            "certificate_info": {
+                "subject": "CN=HSBC UK Bank plc,O=HSBC Holdings plc,L=London,ST=England,C=GB",
+                "issuer": "CN=DigiCert TLS RSA SHA256 2020 CA1,O=DigiCert Inc,C=US",
+                "serial": "0A:1B:2C:3D:4E:5F:6A:7B:8C:9D:0E:1F:2A:3B:4C",
+                "valid_from": "2025-01-15T00:00:00Z",
+                "valid_until": "2026-01-14T23:59:59Z",
+                "fingerprint": "SHA256:A1B2C3D4E5F6789012345678901234567890ABCDEF1234567890ABCDEF1234"
+            },
+            "session_id": "42db31fa-bbad-c9e7-13c5-f63c4ae82ea2",
+            "master_secret_hash": "SHA384:9876543210abcdef9876543210abcdef9876543210abcdef9876543210abcdef",
+            "key_exchange": "ECDH",
+            "forward_secrecy": true,
+            "status": "SUCCESS"
+        },
+        {
+            "report_id": "SSL-20260428-002",
+            "timestamp": "2026-04-28T12:00:01.500Z",
+            "stage": "INTERMEDIARY_HOP",
+            "source_node": "CHASGB2L",
+            "destination_node": "BNINIDJA",
+            "protocol": "TLSv1.3",
+            "cipher_suite": "TLS_AES_256_GCM_SHA384",
+            "certificate_info": {
+                "subject": "CN=JPMorgan Chase Bank N.A.,O=JPMorgan Chase & Co.,L=New York,ST=NY,C=US",
+                "issuer": "CN=DigiCert Global Root G2,O=DigiCert Inc,C=US",
+                "serial": "1B:2C:3D:4E:5F:6A:7B:8C:9D:0E:1F:2A:3B:4C:5D",
+                "valid_from": "2024-06-01T00:00:00Z",
+                "valid_until": "2027-05-31T23:59:59Z",
+                "fingerprint": "SHA256:B2C3D4E5F6A7890123456789012345678901ABCDEF2345678901ABCDEF23456"
+            },
+            "session_id": "42db31fa-bbad-c9e7-13c5-f63c4ae82ea2",
+            "master_secret_hash": "SHA384:abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890",
+            "key_exchange": "ECDH",
+            "forward_secrecy": true,
+            "status": "SUCCESS"
+        },
+        {
+            "report_id": "SSL-20260428-003",
+            "timestamp": "2026-04-28T12:00:03.800Z",
+            "stage": "FINAL_DELIVERY",
+            "source_node": "BNINIDJA",
+            "destination_node": "BNINIDJA",
+            "protocol": "TLSv1.3",
+            "cipher_suite": "TLS_AES_256_GCM_SHA384",
+            "certificate_info": {
+                "subject": "CN=Bank Negara Indonesia,O=PT Bank Negara Indonesia (Persero) Tbk,L=Jakarta,ST=DKI Jakarta,C=ID",
+                "issuer": "CN=Certum Trusted Network CA,O=Unizeto Technologies S.A.,C=PL",
+                "serial": "2C:3D:4E:5F:6A:7B:8C:9D:0E:1F:2A:3B:4C:5D:6E",
+                "valid_from": "2025-03-01T00:00:00Z",
+                "valid_until": "2026-02-28T23:59:59Z",
+                "fingerprint": "SHA256:C3D4E5F6A7B8901234567890123456789012ABCDEF3456789012ABCDEF34567"
+            },
+            "session_id": "42db31fa-bbad-c9e7-13c5-f63c4ae82ea2",
+            "master_secret_hash": "SHA384:1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef",
+            "key_exchange": "ECDH",
+            "forward_secrecy": true,
+            "status": "SUCCESS"
+        }
+    ],
+    "payload": "<pacs.008>FULL-IPTP</pacs.008>",
+    "audit": {
+        "hash": "8551552be5a5201e666420055de38eeebbd23c56a9e27e32f9b21593fedf7550",
+        "trail": [
+            {
+                "timestamp": "2026-04-28T12:00:00.000Z",
+                "node": "HBUKGB4B",
+                "action": "MESSAGE_CREATED",
+                "status": "SUCCESS"
+            },
+            {
+                "timestamp": "2026-04-28T12:00:00.500Z",
+                "node": "HBUKGB4B",
+                "action": "VALIDATION_PASSED",
+                "status": "SUCCESS"
+            },
+            {
+                "timestamp": "2026-04-28T12:00:01.000Z",
+                "node": "HBUKGB4B",
+                "action": "SSL_HANDSHAKE_COMPLETE",
+                "status": "SUCCESS"
+            },
+            {
+                "timestamp": "2026-04-28T12:00:01.500Z",
+                "node": "CHASGB2L",
+                "action": "INTERMEDIARY_RECEIVED",
+                "status": "SUCCESS"
+            },
+            {
+                "timestamp": "2026-04-28T12:00:02.000Z",
+                "node": "CHASGB2L",
+                "action": "ROUTING_FORWARDED",
+                "status": "SUCCESS"
+            },
+            {
+                "timestamp": "2026-04-28T12:00:02.500Z",
+                "node": "CHASGB2L",
+                "action": "SSL_HANDSHAKE_COMPLETE",
+                "status": "SUCCESS"
+            },
+            {
+                "timestamp": "2026-04-28T12:00:03.000Z",
+                "node": "BNINIDJA",
+                "action": "MESSAGE_RECEIVED",
+                "status": "SUCCESS"
+            },
+            {
+                "timestamp": "2026-04-28T12:00:03.500Z",
+                "node": "BNINIDJA",
+                "action": "VALIDATION_PASSED",
+                "status": "SUCCESS"
+            },
+            {
+                "timestamp": "2026-04-28T12:00:04.000Z",
+                "node": "BNINIDJA",
+                "action": "SETTLEMENT_CONFIRMED",
+                "status": "SUCCESS"
+            }
+        ]
+    }
+}

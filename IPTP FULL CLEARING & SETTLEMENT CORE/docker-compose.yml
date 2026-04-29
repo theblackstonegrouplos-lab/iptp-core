@@ -1,0 +1,43 @@
+name: iptp
+
+services:
+  hub:
+    image: ghcr.io/theblackstonegrouplos-lab/iptp-hub:latest
+    ports:
+      - "8081:8080"
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.iptp-hub.rule=Host(`srv1616187.hstgr.cloud`) && PathPrefix(`/hub`)"
+      - "traefik.http.services.iptp-hub.loadbalancer.server.port=8080"
+    depends_on:
+      - redis
+    networks:
+      - iptp-network
+
+  nodeA:
+    image: ghcr.io/theblackstonegrouplos-lab/iptp-nodea:latest
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.iptp-nodea.rule=Host(`srv1616187.hstgr.cloud`) && PathPrefix(`/nodea`)"
+      - "traefik.http.services.iptp-nodea.loadbalancer.server.port=8080"
+    depends_on:
+      - hub
+    networks:
+      - iptp-network
+
+  nodeB:
+    image: ghcr.io/theblackstonegrouplos-lab/iptp-nodeb:latest
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.iptp-nodeb.rule=Host(`srv1616187.hstgr.cloud`) && PathPrefix(`/nodeb`)"
+      - "traefik.http.services.iptp-nodeb.loadbalancer.server.port=8080"
+    networks:
+      - iptp-network
+
+  redis:
+    image: redis:7
+    networks:
+      - iptp-network
+
+networks:
+  iptp-network: {}
